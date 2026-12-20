@@ -1,0 +1,22 @@
+name: Reversal Radar IG Demo Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-demo-setup:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check demo API key is configured
+        env:
+          IG_DEMO_API_KEY: ${{ secrets.IG_DEMO_API_KEY }}
+        run: |
+          if [ -z "$IG_DEMO_API_KEY" ]; then
+            echo "Demo API key is missing"
+            exit 1
+          fi
+          echo "Demo API key is configured successfully"
